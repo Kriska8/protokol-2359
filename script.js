@@ -1,4 +1,3 @@
-
 (() => {
   const cfg = window.QUEST_CONFIG || {};
   const $ = (s) => document.querySelector(s);
