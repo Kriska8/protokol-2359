@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="Закрытый архив. Протокол 23:59.">
+  <title>ПРОТОКОЛ 23:59 — закрытый архив</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Протокол 23:59"><span class="brand-mark">⟁</span><span>АРХИВ <b>23:59</b></span></a>
+    <div class="top-right"><span class="live-dot"></span><span>ЗАЩИЩЁННЫЙ КАНАЛ</span><button id="soundToggle" class="sound-toggle" type="button" aria-pressed="false">ЗВУК: ВЫКЛ</button></div>
+  </header>
+
+  <main class="shell">
+    <div class="statusline"><span id="caseLabel">ДЕЛО № 23-59/Н</span><span id="clock">--:--:--</span><span class="classification">ДОСТУП ОГРАНИЧЕН</span></div>
+
+    <section id="screen-intro" class="screen active">
+      <div class="eyebrow"><span class="red-square"></span> ВХОДЯЩЕЕ СООБЩЕНИЕ / 01</div>
+      <h1>ПРОТОКОЛ<br><em>23:59</em></h1>
+      <p class="lead">Обнаружен незакрытый архив. Последняя активность зафиксирована неизвестным пользователем.</p>
+      <div class="terminal">
+        <div class="terminal-head"><span>SYS://ARCHIVE/BOOT</span><span class="terminal-state">● НЕСТАБИЛЬНО</span></div>
+        <div class="terminal-body">
+          <p><span class="prompt">root@archive:~$</span> initiate_sequence</p>
+          <p class="dim">Проверка личности... <span class="danger">ОШИБКА</span></p>
+          <p class="dim">Ключ доступа: <span class="danger">ОТСУТСТВУЕТ</span></p>
+          <p class="dim">Подсказка: цифры гораздо ближе, чем кажется.</p>
+          <p class="dim">Подсказка 2: ты знаешь, к кому обратиться.</p>
+          <p class="dim">Подсказка 3: иногда один телефонный звонок решает всё.</p>
+          <p class="cursor-line"><span class="prompt">root@archive:~$</span> <span class="cursor"></span></p>
+        </div>
+      </div>
+      <div class="notice"><span class="notice-icon">!</span><span>Система ожидает ключ. Не закрывай страницу — текущая сессия может быть потеряна.</span></div>
+      <div class="actions"><button id="hintBtn" class="btn btn-ghost" type="button">ПОКАЗАТЬ ЕЩЁ ПОДСКАЗКУ</button></div>
+      <p id="extraHint" class="extra-hint hidden">В журнале вызовов обнаружена одна подходящая запись. Совпадение контакта: <span class="redacted">████████</span>.</p>
+    </section>
+
+    <section id="screen-code" class="screen">
+      <div class="eyebrow"><span class="red-square"></span> АУТЕНТИФИКАЦИЯ / 02</div>
+      <h2>КЛЮЧ ПОЛУЧЕН?</h2>
+      <p class="lead">Введи цифровую последовательность, которую тебе сообщили по защищённому каналу.</p>
+      <form id="codeForm" class="code-form">
+        <label for="accessCode">КОД ДОСТУПА</label>
+        <input id="accessCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="•• ••" aria-label="Код доступа">
+        <button class="btn btn-primary" type="submit">ПОДТВЕРДИТЬ КЛЮЧ <span>↗</span></button>
+        <p id="codeError" class="form-error hidden">Ключ не распознан. Проверь последовательность и попробуй ещё раз.</p>
+      </form>
+      <div class="microcopy">ПОПЫТКИ НЕ ОГРАНИЧЕНЫ · СЕССИЯ АКТИВНА</div>
+    </section>
+
+    <section id="screen-briefing" class="screen">
+      <div class="eyebrow"><span class="red-square"></span> ДОСТУП РАЗРЕШЁН / 03</div>
+      <div class="stamp">ДОПУСК<br>ПОДТВЕРЖДЁН</div>
+      <h2>АГЕНТ, ТЫ НА СВЯЗИ.</h2>
+      <p class="lead">В архиве обнаружены фрагменты одной истории. Они были разбросаны по разным локациям, играм и временным линиям.</p>
+      <div class="brief-grid">
+        <div><small>ОБЪЕКТОВ</small><strong>05</strong></div>
+        <div><small>УРОВЕНЬ УГРОЗЫ</small><strong class="red">НЕЯСЕН</strong></div>
+        <div><small>ЗАДАНИЕ</small><strong>ВОССТАНОВИТЬ</strong></div>
+      </div>
+      <p class="body-copy">Собери пять фрагментов. Не доверяй очевидным версиям. Архив предупреждает: некоторые воспоминания могут быть компрометирующими.</p>
+      <button class="btn btn-primary" id="startMission" type="button">НАЧАТЬ ОПЕРАЦИЮ <span>↗</span></button>
+    </section>
+
+    <section id="screen-mission" class="screen">
+      <div class="eyebrow"><span class="red-square"></span> ОПЕРАЦИЯ / <span id="stepNumber">01</span></div>
+      <div class="progress-wrap"><div class="progress-meta"><span>ВОССТАНОВЛЕНИЕ АРХИВА</span><span id="progressText">0 / 5</span></div><div class="progress"><span id="progressBar"></span></div></div>
+      <div id="missionContent"></div>
+      <div class="mission-footer"><span id="missionHint" class="microcopy">ФРАГМЕНТ ОЖИДАЕТ РАСШИФРОВКИ</span><button id="nextMission" class="btn btn-primary" type="button" disabled>СЛЕДУЮЩИЙ ФРАГМЕНТ <span>↗</span></button></div>
+    </section>
+
+    <section id="screen-fakeout" class="screen">
+      <div class="eyebrow"><span class="red-square"></span> ОПЕРАЦИЯ ЗАВЕРШЕНА / 08</div>
+      <div class="big-check">✓</div>
+      <h2>ПРОТОКОЛ<br><em>ЗАВЕРШЁН</em></h2>
+      <p class="lead">Все фрагменты восстановлены. Архив синхронизирован. Уровень угрозы: нулевой.</p>
+      <div class="terminal compact"><div class="terminal-head"><span>SYS://ARCHIVE/SHUTDOWN</span><span class="terminal-state">● OK</span></div><div class="terminal-body"><p>Сохранение данных... <span class="green">ГОТОВО</span></p><p>Закрытие канала... <span class="green">ГОТОВО</span></p><p>Передача последнего сообщения... <span class="danger">ОШИБКА</span></p><p class="dim">Обнаружен незарегистрированный файл.</p></div></div>
+      <button id="lastThing" class="btn btn-primary" type="button">ПОДОЖДИ. ЧТО ЗА ФАЙЛ? <span>↗</span></button>
+    </section>
+
+    <section id="screen-final" class="screen final-screen">
+      <div class="eyebrow"><span class="red-square"></span> ЛИЧНОЕ СООБЩЕНИЕ / ДОСТАВЛЕНО</div>
+      <div class="final-symbol">✳</div>
+      <p class="final-kicker">СИСТЕМА БОЛЬШЕ НЕ СЕКРЕТНА</p>
+      <h2>С ДНЁМ<br><em>РОЖДЕНИЯ!</em></h2>
+      <div class="personal-note" id="personalNote"></div>
+      <div class="certificate-panel">
+        <div class="certificate-top"><span>ПРИЛОЖЕНИЕ К СООБЩЕНИЮ</span><span>01 / 01</span></div>
+        <div class="certificate-icon">◉</div>
+        <h3>ТВОЙ НЕБОЛЬШОЙ СЮРПРИЗ</h3>
+        <p>Пусть у тебя появится ещё один необычный повод посмотреть на мир — и на себя — немного по-новому.</p>
+        <a id="certificateLink" class="btn btn-primary certificate-btn" href="#" target="_blank" rel="noopener">ОТКРЫТЬ СЕРТИФИКАТ <span>↗</span></a>
+        <p id="certificateMissing" class="microcopy hidden">Ссылка на сертификат пока не добавлена. Напиши организатору операции.</p>
+      </div>
+      <p class="signature" id="signature"></p>
+      <button id="restart" class="btn btn-ghost" type="button">ПЕРЕЗАПУСТИТЬ АРХИВ</button>
+    </section>
+
+    <footer class="footer"><span>© ЗАКРЫТЫЙ АРХИВ 23:59</span><span>НЕ ВСЁ, ЧТО ВАЖНО, МОЖНО ОЦИФРОВАТЬ</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
