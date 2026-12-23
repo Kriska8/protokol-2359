@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090a0d">
   <meta name="description" content="Закрытый архив. Протокол 23:59.">
-  <title>ПРОТОКОЛ 23:59 — закрытый архив</title>
+  <title>ПРОТОКОЛ 23:59 — Операция «Последняя минута»</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,38 +15,38 @@
   <div class="scanlines" aria-hidden="true"></div>
   <div class="noise" aria-hidden="true"></div>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Протокол 23:59"><span class="brand-mark">⟁</span><span>АРХИВ <b>23:59</b></span></a>
+    <a class="brand" href="#" aria-label="Протокол 23:59"><span class="brand-mark">⟁</span><span>УПРАВЛЕНИЕ <b>ВНУТРЕННЕЙ БЕЗОПАСНОСТИ</b></span></a>
     <div class="top-right"><span class="live-dot"></span><span>ЗАЩИЩЁННЫЙ КАНАЛ</span><button id="soundToggle" class="sound-toggle" type="button" aria-pressed="false">ЗВУК: ВЫКЛ</button></div>
   </header>
 
   <main class="shell">
-    <div class="statusline"><span id="caseLabel">ДЕЛО № 23-59/Н</span><span id="clock">--:--:--</span><span class="classification">ДОСТУП ОГРАНИЧЕН</span></div>
+    <div class="statusline"><span id="caseLabel">ДЕЛО № 23-59 / ОПЕРАЦИЯ «ПОСЛЕДНЯЯ МИНУТА»</span><span id="clock">--:--:--</span><span class="classification">ДОСТУП ОГРАНИЧЕН</span></div>
 
     <section id="screen-intro" class="screen active">
-      <div class="eyebrow"><span class="red-square"></span> ВХОДЯЩЕЕ СООБЩЕНИЕ / 01</div>
+      <div class="eyebrow"><span class="red-square"></span> ЭКСТРЕННОЕ УВЕДОМЛЕНИЕ / 23:19:04</div>
       <h1>ПРОТОКОЛ<br><em>23:59</em></h1>
-      <p class="lead">Обнаружен незакрытый архив. Последняя активность зафиксирована неизвестным пользователем.</p>
+      <p class="lead">В защищённом хранилище обнаружено несанкционированное вмешательство. Объект «23:59» исчез из реестра. До уничтожения резервной копии — 40 минут.</p>
       <div class="terminal">
-        <div class="terminal-head"><span>SYS://ARCHIVE/BOOT</span><span class="terminal-state">● НЕСТАБИЛЬНО</span></div>
+        <div class="terminal-head"><span>SECURE://DIRECTORATE/INCIDENT-2359</span><span class="terminal-state">● НЕСТАБИЛЬНО</span></div>
         <div class="terminal-body">
           <p><span class="prompt">root@archive:~$</span> initiate_sequence</p>
-          <p class="dim">Проверка личности... <span class="danger">ОШИБКА</span></p>
-          <p class="dim">Ключ доступа: <span class="danger">ОТСУТСТВУЕТ</span></p>
-          <p class="dim">Подсказка: цифры гораздо ближе, чем кажется.</p>
-          <p class="dim">Подсказка 2: ты знаешь, к кому обратиться.</p>
-          <p class="dim">Подсказка 3: иногда один телефонный звонок решает всё.</p>
+          <p class="dim">Резервная копия... <span class="danger">УНИЧТОЖЕНИЕ ЧЕРЕЗ 00:40:00</span></p>
+          <p class="dim">Объект: <span class="danger">23:59 / НЕ ОБНАРУЖЕН</span></p>
+          <p class="dim">Назначенный оперативник: <span class="danger">НЕ УСТАНОВЛЕН</span></p>
+          <p class="dim">Последнее действие: внутренний терминал / уровень допуска 4.</p>
+          <p class="dim">Для продолжения требуется ключ, переданный по защищённому каналу.</p>
           <p class="cursor-line"><span class="prompt">root@archive:~$</span> <span class="cursor"></span></p>
         </div>
       </div>
-      <div class="notice"><span class="notice-icon">!</span><span>Система ожидает ключ. Не закрывай страницу — текущая сессия может быть потеряна.</span></div>
-      <div class="actions"><button id="hintBtn" class="btn btn-ghost" type="button">ПОКАЗАТЬ ЕЩЁ ПОДСКАЗКУ</button></div>
-      <p id="extraHint" class="extra-hint hidden">В журнале вызовов обнаружена одна подходящая запись. Совпадение контакта: <span class="redacted">████████</span>.</p>
+      <div class="notice"><span class="notice-icon">!</span><span>Сеанс расследования открыт. Все действия фиксируются в журнале доступа.</span></div>
+      <div class="actions"><button id="hintBtn" class="btn btn-ghost" type="button">ОТКРЫТЬ СЛУЖЕБНУЮ ЗАПИСЬ</button></div>
+      <p id="extraHint" class="extra-hint hidden">СЛУЖЕБНАЯ ЗАПИСКА: ключ допуска передан куратором лично. Код операции: <span class="redacted">████</span>.</p>
     </section>
 
     <section id="screen-code" class="screen">
       <div class="eyebrow"><span class="red-square"></span> АУТЕНТИФИКАЦИЯ / 02</div>
-      <h2>КЛЮЧ ПОЛУЧЕН?</h2>
-      <p class="lead">Введи цифровую последовательность, которую тебе сообщили по защищённому каналу.</p>
+      <h2>ПОДТВЕРЖДЕНИЕ ДОПУСКА</h2>
+      <p class="lead">Введи четырёхзначный код, указанный в распоряжении куратора.</p>
       <form id="codeForm" class="code-form">
         <label for="accessCode">КОД ДОСТУПА</label>
         <input id="accessCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="•• ••" aria-label="Код доступа">
@@ -57,46 +57,46 @@
     </section>
 
     <section id="screen-briefing" class="screen">
-      <div class="eyebrow"><span class="red-square"></span> ДОСТУП РАЗРЕШЁН / 03</div>
+      <div class="eyebrow"><span class="red-square"></span> ДОПУСК ПОДТВЕРЖДЁН / НАЗНАЧЕНИЕ</div>
       <div class="stamp">ДОПУСК<br>ПОДТВЕРЖДЁН</div>
-      <h2>АГЕНТ, ТЫ НА СВЯЗИ.</h2>
-      <p class="lead">В архиве обнаружены фрагменты одной истории. Они были разбросаны по разным локациям, играм и временным линиям.</p>
+      <h2>ОПЕРАТИВНИК, ПРИНЯТЬ ДЕЛО.</h2>
+      <p class="lead">В 23:19 из защищённого хранилища исчез файл «23:59». В нём содержались сведения об операции, официально не существовавшей. Вы назначены руководителем внутреннего расследования.</p>
       <div class="brief-grid">
-        <div><small>ОБЪЕКТОВ</small><strong>05</strong></div>
+        <div><small>ОБЪЕКТ</small><strong>23:59</strong></div>
         <div><small>УРОВЕНЬ УГРОЗЫ</small><strong class="red">НЕЯСЕН</strong></div>
-        <div><small>ЗАДАНИЕ</small><strong>ВОССТАНОВИТЬ</strong></div>
+        <div><small>СРОК</small><strong>00:40:00</strong></div>
       </div>
-      <p class="body-copy">Собери пять фрагментов. Не доверяй очевидным версиям. Архив предупреждает: некоторые воспоминания могут быть компрометирующими.</p>
-      <button class="btn btn-primary" id="startMission" type="button">НАЧАТЬ ОПЕРАЦИЮ <span>↗</span></button>
+      <p class="body-copy">Установить способ проникновения, восстановить содержимое архива, выявить источник утечки и определить местонахождение последнего фрагмента. Не доверяйте отдельным показаниям. Проверяйте версии по независимым уликам.</p>
+      <button class="btn btn-primary" id="startMission" type="button">ПРИНЯТЬ РУКОВОДСТВО ДЕЛОМ <span>↗</span></button>
     </section>
 
     <section id="screen-mission" class="screen">
       <div class="eyebrow"><span class="red-square"></span> ОПЕРАЦИЯ / <span id="stepNumber">01</span></div>
-      <div class="progress-wrap"><div class="progress-meta"><span>ВОССТАНОВЛЕНИЕ АРХИВА</span><span id="progressText">0 / 5</span></div><div class="progress"><span id="progressBar"></span></div></div>
+      <div class="progress-wrap"><div class="progress-meta"><span>ХОД РАССЛЕДОВАНИЯ</span><span id="progressText">0 / 5</span></div><div class="progress"><span id="progressBar"></span></div></div>
       <div id="missionContent"></div>
       <div class="mission-footer"><span id="missionHint" class="microcopy">ФРАГМЕНТ ОЖИДАЕТ РАСШИФРОВКИ</span><button id="nextMission" class="btn btn-primary" type="button" disabled>СЛЕДУЮЩИЙ ФРАГМЕНТ <span>↗</span></button></div>
     </section>
 
     <section id="screen-fakeout" class="screen">
-      <div class="eyebrow"><span class="red-square"></span> ОПЕРАЦИЯ ЗАВЕРШЕНА / 08</div>
+      <div class="eyebrow"><span class="red-square"></span> ПРЕДВАРИТЕЛЬНЫЙ ИТОГ / 07</div>
       <div class="big-check">✓</div>
       <h2>ПРОТОКОЛ<br><em>ЗАВЕРШЁН</em></h2>
-      <p class="lead">Все фрагменты восстановлены. Архив синхронизирован. Уровень угрозы: нулевой.</p>
-      <div class="terminal compact"><div class="terminal-head"><span>SYS://ARCHIVE/SHUTDOWN</span><span class="terminal-state">● OK</span></div><div class="terminal-body"><p>Сохранение данных... <span class="green">ГОТОВО</span></p><p>Закрытие канала... <span class="green">ГОТОВО</span></p><p>Передача последнего сообщения... <span class="danger">ОШИБКА</span></p><p class="dim">Обнаружен незарегистрированный файл.</p></div></div>
-      <button id="lastThing" class="btn btn-primary" type="button">ПОДОЖДИ. ЧТО ЗА ФАЙЛ? <span>↗</span></button>
+      <p class="lead">Локализация подтверждена. Источник утечки установлен. Система готова закрыть дело, однако в архиве обнаружен файл, отсутствующий в описи.</p>
+      <div class="terminal compact"><div class="terminal-head"><span>SECURE://DIRECTORATE/FINAL-REPORT</span><span class="terminal-state">● OK</span></div><div class="terminal-body"><p>Сохранение данных... <span class="green">ГОТОВО</span></p><p>Закрытие дела... <span class="green">ГОТОВО</span></p><p>Рассекречивание приложения... <span class="danger">ТРЕБУЕТ ПОДТВЕРЖДЕНИЯ</span></p><p class="dim">В деле имеется дополнительная запись с грифом «СОВЕРШЕННО СЕКРЕТНО».</p></div></div>
+      <button id="lastThing" class="btn btn-primary" type="button">ОТКРЫТЬ ИТОГОВЫЙ ОТЧЁТ <span>↗</span></button>
     </section>
 
     <section id="screen-final" class="screen final-screen">
-      <div class="eyebrow"><span class="red-square"></span> ЛИЧНОЕ СООБЩЕНИЕ / ДОСТАВЛЕНО</div>
+      <div class="eyebrow"><span class="red-square"></span> РАССЕКРЕЧЕНО / АДРЕСАТ УСТАНОВЛЕН</div>
       <div class="final-symbol">✳</div>
-      <p class="final-kicker">СИСТЕМА БОЛЬШЕ НЕ СЕКРЕТНА</p>
+      <p class="final-kicker">ДОПОЛНЕНИЕ К ДЕЛУ / 01</p>
       <h2>С ДНЁМ<br><em>РОЖДЕНИЯ!</em></h2>
       <div class="personal-note" id="personalNote"></div>
       <div class="certificate-panel">
         <div class="certificate-top"><span>ПРИЛОЖЕНИЕ К СООБЩЕНИЮ</span><span>01 / 01</span></div>
         <div class="certificate-icon">◉</div>
-        <h3>ТВОЙ НЕБОЛЬШОЙ СЮРПРИЗ</h3>
-        <p>Пусть у тебя появится ещё один необычный повод посмотреть на мир — и на себя — немного по-новому.</p>
+        <h3>ПРИЛОЖЕНИЕ № 01</h3>
+        <p>Статус документа: передан адресату.</p>
         <a id="certificateLink" class="btn btn-primary certificate-btn" href="#" target="_blank" rel="noopener">ОТКРЫТЬ СЕРТИФИКАТ <span>↗</span></a>
         <p id="certificateMissing" class="microcopy hidden">Ссылка на сертификат пока не добавлена. Напиши организатору операции.</p>
       </div>
@@ -104,7 +104,7 @@
       <button id="restart" class="btn btn-ghost" type="button">ПЕРЕЗАПУСТИТЬ АРХИВ</button>
     </section>
 
-    <footer class="footer"><span>© ЗАКРЫТЫЙ АРХИВ 23:59</span><span>НЕ ВСЁ, ЧТО ВАЖНО, МОЖНО ОЦИФРОВАТЬ</span></footer>
+    <footer class="footer"><span>УПРАВЛЕНИЕ ВНУТРЕННЕЙ БЕЗОПАСНОСТИ · 23:59</span><span>ДОСТУП К МАТЕРИАЛАМ ФИКСИРУЕТСЯ</span></footer>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="config.js"></script>
